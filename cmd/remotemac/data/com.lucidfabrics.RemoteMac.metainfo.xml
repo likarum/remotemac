@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.lucidfabrics.RemoteMac</id>
+  <name>Remote Mac</name>
+  <summary>View and control the screen of a Mac</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Connect to the built-in Screen Sharing of a Mac, see its screen and control it with your keyboard and mouse. Copy and paste between the two computers and drag files across.</p>
+  </description>
+  <developer id="com.lucidfabrics">
+    <name>Lucid Fabrics</name>
+  </developer>
+  <url type="homepage">https://github.com/lucid-fabrics/remotemac</url>
+  <launchable type="desktop-id">com.lucidfabrics.RemoteMac.desktop</launchable>
+  <branding>
+    <color type="primary" scheme_preference="dark">#3550C9</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <releases>
+    <release version="0.1.0" date="2026-10-20">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+  <provides>
+    <binary>remotemac</binary>
+  </provides>
+</component>

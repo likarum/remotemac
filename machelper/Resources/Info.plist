@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.sharelinux.mousehelper</string>
+	<string>com.lucidfabrics.remotemac.mousehelper</string>
 	<key>CFBundleName</key>
-	<string>sharelinux Mouse Helper</string>
+	<string>Remote Mac Mouse Helper</string>
 	<key>CFBundleDisplayName</key>
-	<string>sharelinux Mouse Helper</string>
+	<string>Remote Mac Mouse Helper</string>
 	<key>CFBundleExecutable</key>
 	<string>MouseHelper</string>
 	<key>CFBundlePackageType</key>

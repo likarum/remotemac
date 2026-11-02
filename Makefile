@@ -92,17 +92,17 @@ fmt:
 PREFIX ?= $(HOME)/.local
 
 install-linux:
-	go build -o build/sharelinux ./cmd/sharelinux
-	install -Dm755 build/sharelinux $(PREFIX)/bin/sharelinux
-	install -Dm644 cmd/sharelinux/data/io.github.sharelinux.ScreenSharing.svg $(PREFIX)/share/icons/hicolor/scalable/apps/io.github.sharelinux.ScreenSharing.svg
-	install -Dm644 cmd/sharelinux/data/io.github.sharelinux.ScreenSharing-symbolic.svg $(PREFIX)/share/icons/hicolor/symbolic/apps/io.github.sharelinux.ScreenSharing-symbolic.svg
-	for size in 16 24 32; do install -Dm644 cmd/sharelinux/data/io.github.sharelinux.ScreenSharing-small.svg $(PREFIX)/share/icons/hicolor/$${size}x$${size}/apps/io.github.sharelinux.ScreenSharing.svg; done
-	install -Dm644 cmd/sharelinux/data/io.github.sharelinux.ScreenSharing.desktop $(PREFIX)/share/applications/io.github.sharelinux.ScreenSharing.desktop
-	install -Dm644 cmd/sharelinux/data/io.github.sharelinux.ScreenSharing.metainfo.xml $(PREFIX)/share/metainfo/io.github.sharelinux.ScreenSharing.metainfo.xml
+	go build -o build/remotemac ./cmd/remotemac
+	install -Dm755 build/remotemac $(PREFIX)/bin/remotemac
+	install -Dm644 cmd/remotemac/data/com.lucidfabrics.RemoteMac.svg $(PREFIX)/share/icons/hicolor/scalable/apps/com.lucidfabrics.RemoteMac.svg
+	install -Dm644 cmd/remotemac/data/com.lucidfabrics.RemoteMac-symbolic.svg $(PREFIX)/share/icons/hicolor/symbolic/apps/com.lucidfabrics.RemoteMac-symbolic.svg
+	for size in 16 24 32; do install -Dm644 cmd/remotemac/data/com.lucidfabrics.RemoteMac-small.svg $(PREFIX)/share/icons/hicolor/$${size}x$${size}/apps/com.lucidfabrics.RemoteMac.svg; done
+	install -Dm644 cmd/remotemac/data/com.lucidfabrics.RemoteMac.desktop $(PREFIX)/share/applications/com.lucidfabrics.RemoteMac.desktop
+	install -Dm644 cmd/remotemac/data/com.lucidfabrics.RemoteMac.metainfo.xml $(PREFIX)/share/metainfo/com.lucidfabrics.RemoteMac.metainfo.xml
 	-gtk-update-icon-cache -f -t $(PREFIX)/share/icons/hicolor
 	-update-desktop-database $(PREFIX)/share/applications
 
-# The Wayland pointer and color management protocols sharelinux binds by hand, as C glue. cgo cannot run the
+# The Wayland pointer and color management protocols Remote Mac binds by hand, as C glue. cgo cannot run the
 # scanner, so the output is checked in. Needs wayland-scanner and wayland-protocols.
 WAYLAND_PROTOCOLS ?= /usr/share/wayland-protocols
 .PHONY: wayland-protocols
@@ -110,7 +110,7 @@ wayland-protocols:
 	for path in unstable/pointer-constraints/pointer-constraints-unstable-v1 unstable/relative-pointer/relative-pointer-unstable-v1 staging/color-management/color-management-v1; do \
 		name=$$(basename $$path); \
 		for kind in client-header private-code; do \
-			case $$kind in client-header) out=cmd/sharelinux/$$name-client-protocol.h ;; *) out=cmd/sharelinux/$$name-protocol.c ;; esac; \
+			case $$kind in client-header) out=cmd/remotemac/$$name-client-protocol.h ;; *) out=cmd/remotemac/$$name-protocol.c ;; esac; \
 			wayland-scanner $$kind $(WAYLAND_PROTOCOLS)/$$path.xml $$out.tmp; \
 			{ printf '//go:build linux\n\n'; cat $$out.tmp; } > $$out; rm $$out.tmp; \
 		done; \

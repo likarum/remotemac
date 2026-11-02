@@ -6,7 +6,7 @@ import (
 	"github.com/nekohasekai/open-screen-sharing/internal/bgra"
 )
 
-// This file holds the few Client methods the Linux viewer (cmd/sharelinux) needs
+// This file holds the few Client methods the Linux viewer (cmd/remotemac) needs
 // that upstream removed. They live apart so merging upstream never conflicts here.
 
 // Framebuffer calls fn with the picture while the decoder is held off.

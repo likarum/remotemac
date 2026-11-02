@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Remote Mac
+Comment=View and control the screen of a Mac
+Exec=remotemac %u
+Icon=com.lucidfabrics.RemoteMac
+Terminal=false
+Categories=Network;RemoteAccess;
+Keywords=vnc;remote;desktop;mac;screen;
+MimeType=x-scheme-handler/vnc;
+StartupNotify=true
+StartupWMClass=com.lucidfabrics.RemoteMac

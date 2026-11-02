@@ -202,7 +202,7 @@ public final class HelperChannel {
     private func recoverTimestampStore() {
         timestampsTrusted = false
         do { try timestamps.moveCorruptAside() } catch {
-            Logger(subsystem: "io.github.sharelinux.mousehelper", category: "channel").error(
+            Logger(subsystem: "com.lucidfabrics.remotemac.mousehelper", category: "channel").error(
                 "handshake timestamp store is unreadable and could not be recovered: handshakes refused")
             return
         }
@@ -219,7 +219,7 @@ public final class HelperChannel {
             try timestamps.save(peer: HelperChannel.timestampFloorKey, timestamp: floor)
             lastTimestamp = [HelperChannel.timestampFloorKey: floor]
             timestampsTrusted = true
-            let log = Logger(subsystem: "io.github.sharelinux.mousehelper", category: "channel")
+            let log = Logger(subsystem: "com.lucidfabrics.remotemac.mousehelper", category: "channel")
             if firstRun {
                 timestampStoreFirstRun = true
                 log.info("no handshake timestamp store yet: created one with a floor of now")
@@ -228,7 +228,7 @@ public final class HelperChannel {
                 log.warning("handshake timestamp store was unreadable: moved aside and restarted with a fresh floor")
             }
         } catch {
-            Logger(subsystem: "io.github.sharelinux.mousehelper", category: "channel").error(
+            Logger(subsystem: "com.lucidfabrics.remotemac.mousehelper", category: "channel").error(
                 "handshake timestamp floor could not be stored: handshakes refused")
         }
     }

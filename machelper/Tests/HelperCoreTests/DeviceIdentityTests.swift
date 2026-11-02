@@ -38,7 +38,7 @@ final class DeviceIdentityTests: XCTestCase {
         XCTAssertNotEqual(a, b)
         XCTAssertEqual(a.count, 19, "four groups of four hex digits")
         XCTAssertNotNil(a.range(of: #"^[0-9a-f]{4}( [0-9a-f]{4}){3}$"#, options: .regularExpression))
-        // Pinned so the Go side (cmd/sharelinux fingerprint) can be checked against the same value.
+        // Pinned so the Go side (cmd/remotemac fingerprint) can be checked against the same value.
         XCTAssertEqual(DeviceIdentity.fingerprint(Data(repeating: 1, count: 32)), "72cd 6e84 22c4 07fb")
     }
 }

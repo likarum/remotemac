@@ -28,7 +28,7 @@ public final class UDPServer {
     private var lastReply: (peer: PeerAddress, to: sockaddr_storage, length: socklen_t)?
     private var readSource: DispatchSourceRead?
     private var timer: DispatchSourceTimer?
-    private let log = Logger(subsystem: "io.github.sharelinux.mousehelper", category: "udp")
+    private let log = Logger(subsystem: "com.lucidfabrics.remotemac.mousehelper", category: "udp")
 
     public init(
         runtime: HelperRuntime, port: UInt16 = UDPServer.defaultPort, loopbackOnly: Bool = false,

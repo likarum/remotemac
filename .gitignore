@@ -9,7 +9,7 @@ AGENTS.md
 /.mcp.json
 /screenshots/
 .verify/
-/cmd/sharelinux/sharelinux
+/cmd/remotemac/remotemac
 /dist/
 /packaging/flatpak/vendor.tar.xz
 /machelper/.build/

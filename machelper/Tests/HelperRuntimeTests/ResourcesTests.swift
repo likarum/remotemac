@@ -17,15 +17,15 @@ final class ResourcesTests: XCTestCase {
 
     func testInfoPlist() throws {
         let info = try plist("Info.plist")
-        XCTAssertEqual(info["CFBundleIdentifier"] as? String, "io.github.sharelinux.mousehelper")
+        XCTAssertEqual(info["CFBundleIdentifier"] as? String, "com.lucidfabrics.remotemac.mousehelper")
         XCTAssertEqual(info["CFBundleExecutable"] as? String, "MouseHelper")
         XCTAssertEqual(info["LSUIElement"] as? Bool, true, "menu bar only, no Dock icon")
         XCTAssertNil(info["NSAppleEventsUsageDescription"])
     }
 
     func testLaunchAgentIsPerUserAquaOnlyAndStaysQuit() throws {
-        let agent = try plist("io.github.sharelinux.mousehelper.plist")
-        XCTAssertEqual(agent["Label"] as? String, "io.github.sharelinux.mousehelper")
+        let agent = try plist("com.lucidfabrics.remotemac.mousehelper.plist")
+        XCTAssertEqual(agent["Label"] as? String, "com.lucidfabrics.remotemac.mousehelper")
         XCTAssertEqual(agent["LimitLoadToSessionType"] as? String, "Aqua")
         XCTAssertEqual(agent["KeepAlive"] as? Bool, false, "Quit and the kill switch must stay quit")
         XCTAssertEqual(agent["RunAtLoad"] as? Bool, true)
@@ -76,7 +76,7 @@ final class ResourcesTests: XCTestCase {
     func fill(_ exe: String) throws -> (status: Int32, out: Data, err: String) {
         let p = Process()
         p.executableURL = root.appendingPathComponent("scripts/fill-launchagent.sh")
-        p.arguments = [root.appendingPathComponent("Resources/io.github.sharelinux.mousehelper.plist").path, exe]
+        p.arguments = [root.appendingPathComponent("Resources/com.lucidfabrics.remotemac.mousehelper.plist").path, exe]
         let out = Pipe(), err = Pipe()
         p.standardOutput = out; p.standardError = err
         try p.run()
@@ -89,10 +89,10 @@ final class ResourcesTests: XCTestCase {
     /// The old sed substitution treated "&" and "|" in the path as syntax and
     /// also rewrote the placeholder mentioned in the plist's comment.
     func testTheExecutablePathIsFilledInVerbatimWhateverItContains() throws {
-        let template = try String(contentsOf: root.appendingPathComponent("Resources/io.github.sharelinux.mousehelper.plist"), encoding: .utf8)
+        let template = try String(contentsOf: root.appendingPathComponent("Resources/com.lucidfabrics.remotemac.mousehelper.plist"), encoding: .utf8)
         XCTAssertEqual(template.components(separatedBy: "__APP_EXECUTABLE__").count - 1, 1, "the placeholder appears once, not in the comment")
         for exe in [
-            "/Users/Plain Name/Applications/sharelinux Mouse Helper.app/Contents/MacOS/MouseHelper",
+            "/Users/Plain Name/Applications/Remote Mac Mouse Helper.app/Contents/MacOS/MouseHelper",
             "/Users/a&b|c/App/MouseHelper", "/Users/back\\slash\\1/x", "/Users/<angle>/x", "/Users/$HOME`id`/x", "/Users/it's \"q\"/x",
             "/Users/dash--dash/x", "/Users/a&amp;b/x",
         ] {
@@ -133,7 +133,7 @@ final class ResourcesTests: XCTestCase {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("fill-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
-        let good = root.appendingPathComponent("Resources/io.github.sharelinux.mousehelper.plist")
+        let good = root.appendingPathComponent("Resources/com.lucidfabrics.remotemac.mousehelper.plist")
         // The placeholder exists once but not as a ProgramArguments string: awk fails after reading it.
         let bad = dir.appendingPathComponent("bad.plist")
         try "<plist><!-- __APP_EXECUTABLE__ --></plist>\n".write(to: bad, atomically: true, encoding: .utf8)

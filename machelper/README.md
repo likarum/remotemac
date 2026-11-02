@@ -1,4 +1,4 @@
-# sharelinux Mouse Helper (Mac)
+# Remote Mac Mouse Helper (Mac)
 
 A small menu bar app for the Mac that lets a paired Linux computer move the Mac's mouse with real, relative motion while you control the Mac from the Linux Screen Sharing viewer in Exclusive mode.
 
@@ -25,17 +25,17 @@ You need macOS 13 or later and the Xcode command line tools (`xcode-select --ins
    scripts/bundle.sh
    ```
 
-   This makes `build/sharelinux Mouse Helper.app` (signed ad hoc, no developer account) and a LaunchAgent file next to it. It installs nothing, launches nothing and asks for no permission.
+   This makes `build/Remote Mac Mouse Helper.app` (signed ad hoc, no developer account) and a LaunchAgent file next to it. It installs nothing, launches nothing and asks for no permission.
 
-2. Put the app where it will live: copy it to `~/Applications/sharelinux Mouse Helper.app`. That is the path the LaunchAgent file was filled in for.
+2. Put the app where it will live: copy it to `~/Applications/Remote Mac Mouse Helper.app`. That is the path the LaunchAgent file was filled in for.
 
    ```
-   mkdir -p ~/Applications && cp -R "build/sharelinux Mouse Helper.app" ~/Applications/
+   mkdir -p ~/Applications && cp -R "build/Remote Mac Mouse Helper.app" ~/Applications/
    ```
 
-3. Open it once (`open "$HOME/Applications/sharelinux Mouse Helper.app"`). A pointer icon appears in the menu bar. If your menu bar is crowded the icon can hide behind the notch; the always-on-top badge and the shortcut below work without it.
+3. Open it once (`open "$HOME/Applications/Remote Mac Mouse Helper.app"`). A pointer icon appears in the menu bar. If your menu bar is crowded the icon can hide behind the notch; the always-on-top badge and the shortcut below work without it.
 
-4. Give it Accessibility access. In its menu choose **Request Accessibility access...**, then in System Settings, Privacy & Security, Accessibility, switch **sharelinux Mouse Helper** on. Nothing asks for this by itself. Because the build is signed ad hoc, macOS treats every rebuild as a new program and asks again: approve it only right after you rebuilt the helper yourself.
+4. Give it Accessibility access. In its menu choose **Request Accessibility access...**, then in System Settings, Privacy & Security, Accessibility, switch **Remote Mac Mouse Helper** on. Nothing asks for this by itself. Because the build is signed ad hoc, macOS treats every rebuild as a new program and asks again: approve it only right after you rebuilt the helper yourself.
 
    **Keychain prompts after a rebuild.** For the same reason macOS may ask whether the new build may use the helper's items in your login Keychain. Click **Allow**, not **Always Allow**, and only right after a rebuild you did yourself. If the prompt shows up at any other time, click **Deny** and treat it as an alarm: something other than your rebuild is asking for the helper's keys.
 
@@ -45,13 +45,17 @@ You need macOS 13 or later and the Xcode command line tools (`xcode-select --ins
    * Or a LaunchAgent: copy the filled-in file and load it.
 
      ```
-     cp build/io.github.sharelinux.mousehelper.plist ~/Library/LaunchAgents/
-     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.github.sharelinux.mousehelper.plist
+     cp build/com.lucidfabrics.remotemac.mousehelper.plist ~/Library/LaunchAgents/
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.lucidfabrics.remotemac.mousehelper.plist
      ```
 
-     If you moved the app, make the file again with `scripts/fill-launchagent.sh Resources/io.github.sharelinux.mousehelper.plist "/full/path/to/sharelinux Mouse Helper.app/Contents/MacOS/MouseHelper" ~/Library/LaunchAgents/io.github.sharelinux.mousehelper.plist`.
+     If you moved the app, make the file again with `scripts/fill-launchagent.sh Resources/com.lucidfabrics.remotemac.mousehelper.plist "/full/path/to/Remote Mac Mouse Helper.app/Contents/MacOS/MouseHelper" ~/Library/LaunchAgents/com.lucidfabrics.remotemac.mousehelper.plist`.
 
 6. Pair the Linux computer. At the Mac choose **Pair a Linux device...** (the window stays open for 2 minutes). On the Linux computer open Preferences, Keyboard, Mouse helper, and choose Pair with this Mac. Both screens show the same six digits. Check that they match, then click **Confirm** at the Mac. Nobody can confirm for you: there is no default button, a click in the first second is ignored, and a window covering the dialog switches Confirm off. If macOS asks whether the app may accept incoming connections, allow it (it listens on UDP port 5961).
+
+## Coming from sharelinux Mouse Helper
+
+The helper was renamed, so macOS sees a new app with new Keychain items. Remove the old one first (the steps under "Remove it completely", with `io.github.sharelinux.mousehelper` and `sharelinux Mouse Helper` in place of the new names), then install this one, grant Accessibility again and pair the Linux computer again.
 
 ## Daily use
 
@@ -77,22 +81,22 @@ Do these in order.
 2. **Stop it starting at login.** Remove the app from System Settings, General, Login Items (select it, press **-**). If you used the LaunchAgent:
 
    ```
-   launchctl bootout gui/$(id -u)/io.github.sharelinux.mousehelper
-   rm ~/Library/LaunchAgents/io.github.sharelinux.mousehelper.plist
+   launchctl bootout gui/$(id -u)/com.lucidfabrics.remotemac.mousehelper
+   rm ~/Library/LaunchAgents/com.lucidfabrics.remotemac.mousehelper.plist
    ```
 
 3. **Take back the Accessibility grant:**
 
    ```
-   tccutil reset Accessibility io.github.sharelinux.mousehelper
+   tccutil reset Accessibility com.lucidfabrics.remotemac.mousehelper
    ```
 
 4. **Delete its Keychain items.** The easy way is the app's own: open it again, choose **Reset helper keys...** and confirm. It deletes the identity, the paired devices and the removed-devices list, then quits (do not let it start at login again). Or do it by hand in Terminal, exactly these commands (macOS may ask you to allow each deletion; click Allow):
 
    ```
-   security delete-generic-password -s io.github.sharelinux.mousehelper.identity
-   security delete-generic-password -s io.github.sharelinux.mousehelper.revoked
-   while security delete-generic-password -s io.github.sharelinux.mousehelper.paired; do :; done
+   security delete-generic-password -s com.lucidfabrics.remotemac.mousehelper.identity
+   security delete-generic-password -s com.lucidfabrics.remotemac.mousehelper.revoked
+   while security delete-generic-password -s com.lucidfabrics.remotemac.mousehelper.paired; do :; done
    ```
 
    The last line removes one item per paired device and stops with "The specified item could not be found in the keychain". That message means it is done. This is the step people forget.
@@ -100,15 +104,15 @@ Do these in order.
 5. **Delete the app and what it kept on disk** (no secrets or trust in the files; they hold handshake timestamps, the pairing failure counter and two remembered fingerprints):
 
    ```
-   rm -rf "$HOME/Applications/sharelinux Mouse Helper.app"
-   rm -rf "$HOME/Library/Application Support/sharelinux Mouse Helper"
-   defaults delete io.github.sharelinux.mousehelper
-   rm -f "$HOME/Library/Preferences/io.github.sharelinux.mousehelper.plist"
+   rm -rf "$HOME/Applications/Remote Mac Mouse Helper.app"
+   rm -rf "$HOME/Library/Application Support/Remote Mac Mouse Helper"
+   defaults delete com.lucidfabrics.remotemac.mousehelper
+   rm -f "$HOME/Library/Preferences/com.lucidfabrics.remotemac.mousehelper.plist"
    ```
 
    And the build folder in this repository: `rm -rf machelper/build`.
 
-6. **On the Linux computer**, forget the Mac: Preferences, Keyboard, Mouse helper, Remove. To clear the keyring by hand: `secret-tool clear service sharelinux username mouse-helper/macs` and `secret-tool clear service sharelinux username mouse-helper/client-key`.
+6. **On the Linux computer**, forget the Mac: Preferences, Keyboard, Mouse helper, Remove. To clear the keyring by hand: `secret-tool clear service remotemac username mouse-helper/macs` and `secret-tool clear service remotemac username mouse-helper/client-key`.
 
 ## For developers
 

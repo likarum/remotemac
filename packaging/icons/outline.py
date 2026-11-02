@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Builds the symbolic icons of cmd/sharelinux/data/icons.
+"""Builds the symbolic icons of cmd/remotemac/data/icons.
 
 The design draws its icons as 1.75 px strokes on a 24 grid. GTK recolours a
 symbolic icon by forcing `fill` on every path, which turns strokes into solid
 blobs, so each icon is shipped as the outline of its strokes (fill only).
 
 Needs shapely and svgpathtools (pip install shapely svgpathtools):
-    python3 packaging/icons/outline.py cmd/sharelinux/data/icons
+    python3 packaging/icons/outline.py cmd/remotemac/data/icons
 """
 import math
 import sys
@@ -112,7 +112,7 @@ def to_svg(polygons):
 
 def main(out):
     for name, shapes in ICONS.items():
-        with open(f"{out}/sharelinux-{name}-symbolic.svg", "w") as f:
+        with open(f"{out}/remotemac-{name}-symbolic.svg", "w") as f:
             f.write(to_svg(outline(shapes)))
 
 

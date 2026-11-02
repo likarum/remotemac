@@ -100,7 +100,7 @@ public final class PairingCoordinator {
     private var lastPublished: PairingStatus?
     /// What the person is looking at, and since when (monotonic seconds).
     private var displayed: (code: String, key: Data, since: Double)?
-    private let log = Logger(subsystem: "io.github.sharelinux.mousehelper", category: "pairing")
+    private let log = Logger(subsystem: "com.lucidfabrics.remotemac.mousehelper", category: "pairing")
 
     /// A click on Confirm within this many seconds of the code appearing or
     /// changing is ignored: it was aimed at something else.

@@ -1,11 +1,11 @@
 #!/bin/sh
-# Builds dist/sharelinux.flatpak. Needs flatpak, flatpak-builder and Go. The GNOME 50
+# Builds dist/remotemac.flatpak. Needs flatpak, flatpak-builder and Go. The GNOME 50
 # SDK and the Go extension are used from whichever installation has them; when they are
 # missing they are installed from Flathub into the user installation first.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
-app=io.github.sharelinux.ScreenSharing
+app=com.lucidfabrics.RemoteMac
 work=${WORK:-$root/build/flatpak}
 
 mkdir -p "$work" "$root/dist"
@@ -21,6 +21,6 @@ fi
 # shellcheck disable=SC2086
 flatpak-builder --force-clean $deps \
 	--repo="$work/repo" --state-dir="$work/state" "$work/build" "$here/$app.yml"
-flatpak build-bundle "$work/repo" "$root/dist/sharelinux.flatpak" "$app"
+flatpak build-bundle "$work/repo" "$root/dist/remotemac.flatpak" "$app"
 rm -f "$here/vendor.tar.xz"
-echo "$root/dist/sharelinux.flatpak"
+echo "$root/dist/remotemac.flatpak"

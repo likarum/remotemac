@@ -6,7 +6,7 @@ import Foundation
 public enum DeviceIdentity {
     /// The first 8 bytes of SHA-256 over the 32-byte public key, as four groups of
     /// four lowercase hex digits ("1a2b 3c4d 5e6f 7a8b"). The Linux side computes
-    /// the same string (`fingerprint` in cmd/sharelinux), so a person can compare
+    /// the same string (`fingerprint` in cmd/remotemac), so a person can compare
     /// the two. 64 bits are too many to grind for a look-alike by accident, and
     /// short enough to read aloud.
     public static func fingerprint(_ key: Data) -> String {

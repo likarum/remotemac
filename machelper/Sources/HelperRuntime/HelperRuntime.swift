@@ -88,7 +88,7 @@ public final class HelperRuntime {
     private let pairedKeys: () -> [Data]
     /// The pairing flow, or nil (tests and the harness that do not pair).
     public let pairing: PairingCoordinator?
-    private let log = Logger(subsystem: "io.github.sharelinux.mousehelper", category: "runtime")
+    private let log = Logger(subsystem: "com.lucidfabrics.remotemac.mousehelper", category: "runtime")
     /// The tripwire on the Keychain items (nil: not watched, tests and the harness).
     public let keyWatch: KeyWatch?
     private var keysChangedLatch = false
@@ -146,7 +146,7 @@ public final class HelperRuntime {
         doubleClickInterval: @escaping () -> Double = { 0.5 },
         pairing: PairingCoordinator? = nil,
         keyWatch: KeyWatch? = nil,
-        queue: DispatchQueue = DispatchQueue(label: "io.github.sharelinux.mousehelper.runtime")
+        queue: DispatchQueue = DispatchQueue(label: "com.lucidfabrics.remotemac.mousehelper.runtime")
     ) {
         self.queue = queue
         self.pairing = pairing
