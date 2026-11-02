@@ -9,7 +9,7 @@ COPY --from=golang:1.27 /usr/local/go /usr/local/go
 ENV PATH=/usr/local/go/bin:$PATH
 RUN apt-get update && apt-get install -y --no-install-recommends \
 	ca-certificates git gcc pkg-config libgtk-4-dev libadwaita-1-dev libgirepository1.0-dev libx11-dev libxfixes-dev libxi-dev libwayland-dev \
-	libavcodec-dev libswscale-dev libva-dev libepoxy-dev \
+	libavcodec-dev libswscale-dev libva-dev libepoxy-dev libpulse-dev \
 	&& rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -22,7 +22,7 @@ RUN go vet ./cmd/remotemac/... && go test ./cmd/remotemac/... \
 
 FROM debian:forky
 RUN apt-get update && apt-get install -y --no-install-recommends \
-	libgtk-4-1 libadwaita-1-0 libavcodec63 libswscale10 libva2 libva-drm2 xvfb xdotool imagemagick x11-utils xclip dbus-x11 gnome-keyring \
+	libgtk-4-1 libadwaita-1-0 libpulse0 libavcodec63 libswscale10 libva2 libva-drm2 xvfb xdotool imagemagick x11-utils xclip dbus-x11 gnome-keyring \
 	libgl1-mesa-dri adwaita-icon-theme fonts-dejavu-core ca-certificates \
 	&& rm -rf /var/lib/apt/lists/*
 COPY --from=build /out/remotemac /out/mockrfb /out/mockapple /usr/local/bin/
