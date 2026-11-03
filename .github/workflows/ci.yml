@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      # Builds the app on Debian 14, then runs go vet and the app's tests.
+      - name: Build and test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: cmd/remotemac/Dockerfile
+          tags: remotemac
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      # Opens the window under Xvfb against the mock Macs, with tiles and with video.
+      - name: Check the window
+        run: docker run --rm remotemac remotemac-check
+
+  core:
+    name: Protocol core
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Test
+        run: go test ./internal/rfb/... ./internal/machelper/...
+
+  mac-helper:
+    name: Mac helper
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Swift tests
+        working-directory: machelper
+        run: swift test
+      # Includes the tests that run the Go side against the Swift helper.
+      - name: Go interop tests
+        run: go test ./internal/machelper/...

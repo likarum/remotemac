@@ -11,6 +11,9 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/lucid-fabrics/remotemac/actions/workflows/ci.yml">
+    <img alt="CI" src="https://github.com/lucid-fabrics/remotemac/actions/workflows/ci.yml/badge.svg">
+  </a>
   <img alt="Linux" src="https://img.shields.io/badge/Linux-GNOME%20%7C%20KDE%20%7C%20sway%20%7C%20X11-FCC624?logo=linux&logoColor=black">
   <img alt="GTK 4" src="https://img.shields.io/badge/GTK%204-libadwaita-4A86CF?logo=gnome&logoColor=white">
   <img alt="macOS" src="https://img.shields.io/badge/macOS-Screen%20Sharing-111111?logo=apple&logoColor=white">

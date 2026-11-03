@@ -2,7 +2,7 @@
 #   docker build -f cmd/remotemac/Dockerfile -t remotemac .
 #   docker run --rm remotemac                      # -list of saved Macs
 #   docker run --rm remotemac remotemac-check     # the window under Xvfb against the mock servers, tiles and video
-# The viewer needs GTK 4.14 and libadwaita 1.7 (the mode switch is an AdwToggleGroup); Debian 14 and
+# The viewer needs GTK 4.16 and libadwaita 1.7 (the mode switch is an AdwToggleGroup); Debian 14 and
 # Ubuntu 26.04 ship newer ones.
 FROM debian:forky AS build
 COPY --from=golang:1.27 /usr/local/go /usr/local/go
@@ -14,6 +14,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
+# The GTK bindings are most of the build time. Compiling them before the source is
+# copied keeps them in a layer that is reused until go.mod changes.
+RUN go build github.com/diamondburned/gotk4-adwaita/pkg/adw github.com/diamondburned/gotk4/pkg/gtk/v4 github.com/diamondburned/gotk4/pkg/cairo
 COPY . .
 RUN go vet ./cmd/remotemac/... && go test ./cmd/remotemac/... \
 	&& go build -o /out/remotemac ./cmd/remotemac \
